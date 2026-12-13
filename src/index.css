@@ -1,0 +1,540 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #04090d;
+  --color-deep: #071016;
+  --color-panel: #0b161d;
+  --color-line: #1d3038;
+  --color-frost: #eef8fa;
+  --color-mist: #8da8b0;
+  --color-teal: #3df2cf;
+  --color-cyan: #43c8ff;
+  --color-amber: #ffc15e;
+  --color-crimson: #ff5c6d;
+  --color-violet: #a882ff;
+}
+
+:root {
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 800px at 78% -10%, rgba(20, 76, 84, 0.4), transparent 60%),
+    radial-gradient(900px 700px at 8% 110%, rgba(61, 242, 207, 0.1), transparent 60%),
+    #04090d;
+  color: var(--color-frost);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(61, 242, 207, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #060d12;
+}
+::-webkit-scrollbar-thumb {
+  background: #20383f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f5a60;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.68rem;
+  color: var(--color-teal);
+}
+
+.clip-notch {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.clip-notch-sm {
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+
+.clip-slant {
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.clip-slant-rev {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 14px 100%);
+}
+
+.clip-hex {
+  clip-path: polygon(0 12%, 16% 0, 84% 0, 100% 12%, 100% 88%, 84% 100%, 16% 100%, 0 88%);
+}
+
+.clip-chevron {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 100%, 0 100%);
+}
+
+.hud-glass {
+  background: linear-gradient(140deg, rgba(13, 28, 35, 0.92), rgba(5, 13, 18, 0.8));
+  border: 1px solid rgba(142, 189, 196, 0.16);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(61, 242, 207, 0.5), transparent);
+  height: 1px;
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(120, 180, 190, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 180, 190, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Fight HUD ---------- */
+
+.hud-player-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.hp-frame {
+  position: relative;
+  padding: 4px;
+  background: linear-gradient(180deg, rgba(154, 227, 230, 0.45), rgba(18, 40, 47, 0.6));
+  border: 1px solid rgba(190, 244, 247, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(3, 11, 15, 0.9),
+    0 10px 28px -12px rgba(0, 0, 0, 0.9),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 52%, calc(100% - 26px) 100%, 0 100%);
+}
+
+.hp-track {
+  position: relative;
+  height: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a2027, #061318);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 52%, calc(100% - 24px) 100%, 0 100%);
+}
+
+.hp-ghost {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(180deg, #ffdf9b, #ff8a4c 60%, #b3362e);
+  transition: width 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) 0.22s;
+}
+
+.hp-value {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(180deg, #bafff5 0%, #57f4d9 26%, #22d8bd 55%, #0aa995 100%);
+  box-shadow:
+    0 0 22px rgba(61, 242, 207, 0.55),
+    inset 0 -4px 8px rgba(0, 74, 64, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: width 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.hp-value::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0.18) 0px,
+    rgba(255, 255, 255, 0.18) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+  opacity: 0.5;
+}
+
+.hp-ticks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(12.5% - 2px),
+    rgba(3, 18, 22, 0.7) calc(12.5% - 2px),
+    rgba(3, 18, 22, 0.7) calc(12.5% - 1px),
+    transparent calc(12.5% - 1px),
+    transparent 12.5%
+  );
+  pointer-events: none;
+}
+
+.ki-track {
+  height: 7px;
+  background: rgba(5, 20, 25, 0.9);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+}
+
+.ki-value {
+  height: 100%;
+  background: linear-gradient(90deg, #2ba8ff, #66e6ff 70%, #c5fbff);
+  box-shadow: 0 0 12px rgba(69, 200, 255, 0.75);
+  transition: width 0.18s ease-out;
+}
+
+.ki-value.hot {
+  background: linear-gradient(90deg, #ffb13d, #ffe08a);
+  box-shadow: 0 0 14px rgba(255, 193, 94, 0.9);
+}
+
+.portrait-frame {
+  position: relative;
+  clip-path: polygon(0 0, 82% 0, 100% 16%, 100% 100%, 18% 100%, 0 84%);
+  background: linear-gradient(180deg, rgba(61, 242, 207, 0.55), rgba(8, 26, 32, 0.8));
+  padding: 2px;
+}
+
+.portrait-frame > img {
+  clip-path: polygon(0 0, 82% 0, 100% 16%, 100% 100%, 18% 100%, 0 84%);
+}
+
+/* ---------- skill cards ---------- */
+
+.skill-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.44rem 0.9rem 0.44rem 0.5rem;
+  background: linear-gradient(95deg, rgba(9, 20, 26, 0.92), rgba(9, 20, 26, 0.55) 70%, rgba(9, 20, 26, 0));
+  border-left: 1px solid rgba(154, 205, 211, 0.22);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    opacity 0.2s ease;
+  width: 18.5rem;
+  max-width: 46vw;
+  position: relative;
+  text-align: left;
+}
+
+.skill-chip:hover {
+  transform: translateX(4px);
+  background: linear-gradient(95deg, rgba(15, 32, 40, 0.98), rgba(15, 32, 40, 0.6) 70%, rgba(15, 32, 40, 0));
+}
+
+.skill-chip.ready .skill-key {
+  box-shadow: 0 0 16px -2px var(--skill-color);
+}
+
+.skill-chip.cooling {
+  opacity: 0.55;
+}
+
+.skill-key {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: none;
+  border-radius: 999px;
+  border: 1.5px solid var(--skill-color);
+  background: rgba(4, 12, 15, 0.94);
+  color: var(--skill-color);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: inset 0 0 12px -4px var(--skill-color);
+}
+
+.skill-meter {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.4rem;
+  bottom: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.skill-meter > i {
+  display: block;
+  height: 100%;
+  background: var(--skill-color);
+  transition: width 0.2s linear;
+}
+
+/* ---------- buttons ---------- */
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(100deg, #49f5d4, #17c7b2 55%, #0ea394);
+  color: #032a26;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  box-shadow: 0 14px 36px -16px rgba(61, 242, 207, 0.85);
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px -16px rgba(61, 242, 207, 0.95);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid rgba(158, 196, 202, 0.28);
+  background: rgba(7, 18, 24, 0.6);
+  color: #dff0f3;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(17, 39, 47, 0.8);
+  border-color: rgba(61, 242, 207, 0.5);
+  transform: translateY(-1px);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid rgba(158, 196, 202, 0.24);
+  background: rgba(6, 16, 21, 0.72);
+  color: #cfe4e7;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(61, 242, 207, 0.16);
+  color: #7bffe7;
+}
+
+/* ---------- animations ---------- */
+
+@keyframes announce-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) skewX(-8deg);
+    filter: blur(14px);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1) skewX(-4deg);
+    filter: blur(0);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1) skewX(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94) skewX(-4deg);
+    filter: blur(4px);
+  }
+}
+
+.announce {
+  animation: announce-in 2.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform: skewX(-4deg);
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.float-in {
+  animation: float-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 3.4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  animation: sweep 3.8s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.blink {
+  animation: blink 1.4s steps(2, end) infinite;
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hop {
+  animation: hop 2.2s ease-in-out infinite;
+}
+
+.pause-grid {
+  background-image: linear-gradient(rgba(61, 242, 207, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 242, 207, 0.06) 1px, transparent 1px);
+  background-size: 70px 70px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (max-width: 900px) {
+  .skill-chip {
+    width: 13.5rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.4rem;
+    gap: 0.45rem;
+  }
+  .skill-key {
+    width: 1.45rem;
+    height: 1.45rem;
+    font-size: 0.74rem;
+  }
+}
